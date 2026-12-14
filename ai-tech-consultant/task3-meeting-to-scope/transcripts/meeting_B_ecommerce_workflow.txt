@@ -1,0 +1,16 @@
+[DRAFT ROLE-PLAY SCRIPT - replace with your own recorded/transcribed meeting before submitting]
+Date: 2026-01-20 | Client: Marcus, owner of Northside Tea Co (separate project)
+Consultant: Tell me about the checkout problems.
+Marcus: Customers abandon at checkout. Too many steps. I want a single-page checkout, guest checkout allowed.
+Consultant: Which payment methods today?
+Marcus: Only cards through Stripe. I want PayPal and Apple Pay added. My bank also said something about a local provider, Razorpay, but I'm not sure we need it.
+Consultant: Order notifications?
+Marcus: Customers should get an email when the order is placed and when it ships. And I want an SMS when it ships, but only if it's cheap to do.
+Consultant: Do you have a shipping carrier integration?
+Marcus: We use DHL. Tracking numbers are typed manually. I'd love them pulled in automatically but I don't know if DHL allows that for small accounts.
+Consultant: Any tax or invoice needs?
+Marcus: GST invoices as PDF attached to the order email. Must have for the Indian customers.
+Consultant: Timeline?
+Marcus: Four to six weeks. Budget around two lakh rupees but I can stretch if the PDF invoices are included.
+Consultant: Who provides the PayPal and DHL credentials?
+Marcus: I'll get them from my accountant. It might take a while.

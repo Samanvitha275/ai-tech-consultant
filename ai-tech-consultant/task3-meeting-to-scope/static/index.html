@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Scope Builder</title>
+<style>body{font:14px system-ui;max-width:1000px;margin:1.5rem auto;padding:0 1rem;color:#222}input,textarea,select{width:100%;padding:.5rem;margin:.2rem 0;box-sizing:border-box}button{padding:.5rem 1rem;margin:.2rem;cursor:pointer}
+.box{border:1px solid #ddd;border-radius:8px;padding:1rem;margin:1rem 0}table{border-collapse:collapse;width:100%}td,th{border:1px solid #eee;padding:.3rem .5rem;text-align:left;vertical-align:top}.add{background:#e6f6e6}.mod{background:#fff6e0}.rem{background:#fde8e8}.warn{background:#fff6e0}pre{white-space:pre-wrap}</style>
+<h2>Meeting → Scope of Work</h2>
+<div class=box>Project: <select id=pl onchange=load()></select> <button onclick=newp()>New project</button>
+<input id=mt placeholder="Meeting title"><input id=md type=date><textarea id=tr rows=8 placeholder="Paste transcript"></textarea><button onclick=addm()>Analyse meeting</button> <span id=st></span></div>
+<div id=out></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,m='GET',b){const r=await fetch(p,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const t=await r.text();let j;try{j=JSON.parse(t)}catch{j={detail:t}}if(!r.ok)throw new Error(typeof j.detail=='string'?j.detail:JSON.stringify(j.detail));return j}
+async function init(){const l=await api('/projects');$('#pl').innerHTML=l.map(p=>`<option value=${p.id}>${esc(p.name)} (v${p.versions})</option>`).join('');if(l.length)load()}
+async function newp(){const n=prompt('Project name');if(n){await api('/projects','POST',{name:n});init()}}
+async function addm(){$('#st').textContent='Analysing… (long transcripts are processed in sections)';try{await api(`/projects/${$('#pl').value}/meetings`,'POST',{title:$('#mt').value,date:$('#md').value,transcript:$('#tr').value});$('#st').textContent='';load()}catch(e){$('#st').innerHTML=`<b style="color:#b00">${esc(e.message)}</b>`}}
+async function act(n,a){try{await api(`/projects/${$('#pl').value}/versions/${n}/${a}`,'POST',a=='approve'?{reviewer:prompt('Reviewer name')||''}:undefined);load()}catch(e){alert(e.message)}}
+async function load(){const p=await api('/projects/'+$('#pl').value);const v=p.versions.at(-1);if(!v){$('#out').innerHTML='<i>No meetings yet.</i>';return}
+ let h=`<div class=box><b>Version ${v.n}</b> · status <b>${v.status}</b>${v.approved_by?' by '+esc(v.approved_by):''} <button onclick="act(${v.n},'approve')">Approve</button><button onclick="act(${v.n},'send')">Send to client</button>
+ ${v.review_issues.length?`<div class=warn>⚠ Review issues:<ul>${v.review_issues.map(i=>'<li>'+esc(i)+'</li>').join('')}</ul></div>`:''}</div>`;
+ if(v.diff){const d=v.diff;h+=`<div class=box><b>Change report vs approved baseline</b>${d.date_change?`<p>Delivery date: ${esc(d.date_change.from)} → ${esc(d.date_change.to)}</p>`:''}<table>
+ ${d.added.map(x=>`<tr class=add><td>ADDED</td><td>${x.id} ${esc(x.title)}</td><td>${x.likely_hours}h</td><td>⚑ out of scope: quote extra</td></tr>`).join('')}
+ ${d.modified.map(x=>`<tr class=mod><td>MODIFIED</td><td>${x.id} ${esc(x.title)}</td><td>${x.likely_hours}h</td><td>${esc(x.changed.join(', '))}</td></tr>`).join('')}
+ ${d.removed.map(x=>`<tr class=rem><td>REMOVED</td><td>${x.id}</td><td></td><td>“${esc(x.quote)}”</td></tr>`).join('')}</table><small>Unchanged: ${d.unchanged.join(', ')||'-'}</small></div>`}
+ h+=`<div class=box><b>Requirements</b><table><tr><th>ID</th><th>Requirement</th><th>Status</th><th>Origin</th><th>Product check (Knowledge Brain)</th><th>Source quote</th></tr>${v.requirements.map(r=>`<tr><td>${r.id}</td><td><b>${esc(r.title)}</b><br>${esc(r.description)}</td><td>${r.status}</td><td>${r.origin}</td><td>${r.feasibility.verdict}<br><small>${esc(r.feasibility.note)}</small></td><td><small>${esc(r.quotes[0]||'')}</small> ${r.flags.map(f=>'⚠'+f).join(' ')}</td></tr>`).join('')}</table>
+ <p><b>Open questions:</b> ${v.open_questions.map(esc).join(' · ')||'-'}</p></div>`;
+ h+=`<div class=box><b>Estimate</b> (${v.totals.hours.low}–${v.totals.hours.high}h, likely ${v.totals.hours.likely}h = ${v.totals.currency} ${v.totals.price.likely} @ ${v.totals.rate}/h, tax ${v.totals.tax_pct}%)<table><tr><th>Req</th><th>Task</th><th>Low</th><th>Likely</th><th>High</th><th>Assumptions</th></tr>${v.tasks.map(t=>`<tr><td>${t.req_id}</td><td>${esc(t.name)}${t.provisional?' <i>(provisional)</i>':''}</td><td>${t.low}</td><td>${t.likely}</td><td>${t.high}</td><td><small>${esc(t.assumptions.join('; '))}</small></td></tr>`).join('')}</table></div>`;
+ h+=`<div class=box><b>Proposal draft</b><pre>${esc(v.proposal_md)}</pre></div>`;$('#out').innerHTML=h}
+init()
+</script>

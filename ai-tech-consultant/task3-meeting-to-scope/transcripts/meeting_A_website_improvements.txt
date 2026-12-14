@@ -1,0 +1,22 @@
+[DRAFT ROLE-PLAY SCRIPT - replace with your own recorded/transcribed meeting before submitting]
+Date: 2026-01-12 | Client: Priya, owner of Harbor Crafts (online marketplace directory)
+Consultant: Thanks for joining, Priya. What's the main thing you want to fix?
+Priya: Our website search isn't great. Customers can't find sellers fast. We'd like some filters too. Maybe add AI as well, I keep hearing about it.
+Consultant: Let's start with search. What goes wrong today?
+Priya: People type "handmade candles" and get random sellers. Also it's slow on phones.
+Consultant: How many sellers do you have?
+Priya: About 1,800 sellers, and growing by maybe 50 a month.
+Consultant: Which filters matter most?
+Priya: City, craft category, and whether the seller ships internationally. Price range would be nice but it's optional.
+Consultant: And what do you mean by AI?
+Priya: I'm not sure. Something like a smart search box that understands what people mean. Honestly I just want results to be relevant first.
+Consultant: Okay. Mobile: what exactly is wrong?
+Priya: The search bar is tiny and the results page takes forever. Over half our visitors are on phones.
+Consultant: Is there a deadline?
+Priya: We have a craft fair promotion on March 15th, so ideally before that.
+Consultant: Budget?
+Priya: I haven't decided. I'd rather use what the platform already has if that's cheaper. Can you check?
+Consultant: We will. Anything else?
+Priya: Sellers also complain they don't get notified about new customer enquiries. Let's keep that for later though, not now.
+Consultant: Understood. So for now: better search relevance, three filters with price optional, mobile search improvements, and we'll explore the smart search. Enquiry notifications are parked.
+Priya: Yes, that's right. The three filters and mobile are definitely needed. The AI thing, let's see what it would cost.

@@ -1,0 +1,12 @@
+[DRAFT ROLE-PLAY SCRIPT - replace with your own recorded/transcribed meeting before submitting]
+Date: 2026-01-26 | Follow-up to Meeting A | Client: Priya, Harbor Crafts
+Consultant: Since we last spoke we reviewed the platform. Some of the filtering can be done with existing settings. Any changes on your side?
+Priya: Yes. First, drop the price range filter completely, we decided it's not needed. Keep city, category and international shipping.
+Consultant: Noted. Anything new?
+Priya: Two things. I now want a "featured sellers" row at the top of search results that I can control from the admin. And sellers should be able to upload a short video to their profile.
+Consultant: The video upload is new and wasn't in the first scope. That would be additional work.
+Priya: Fine, quote it separately then. Also the deadline moved: the craft fair is now April 5th, so we have more time.
+Consultant: And the mobile search?
+Priya: Same as before, but the results page must load in under three seconds. That's the real requirement.
+Consultant: And the smart AI search?
+Priya: Park it. Let's see how relevance works after the filters.
